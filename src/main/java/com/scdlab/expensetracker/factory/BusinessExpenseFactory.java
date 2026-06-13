@@ -1,0 +1,38 @@
+package com.scdlab.expensetracker.factory;
+
+import com.scdlab.expensetracker.model.Expense;
+import com.scdlab.expensetracker.model.ExpenseCategory;
+
+import java.time.LocalDate;
+
+public class BusinessExpenseFactory extends AbstractExpenseFactory implements ExpenseFactory {
+
+    @Override
+    public Expense createFoodExpense(String description, double amount, LocalDate date) {
+        return buildExpense("Client Meal: " + description, amount, ExpenseCategory.FOOD, date);
+    }
+
+    @Override
+    public Expense createTransportExpense(String description, double amount, LocalDate date) {
+        return buildExpense("Business Travel: " + description, amount, ExpenseCategory.TRANSPORT, date);
+    }
+
+    @Override
+    public Expense createOtherExpense(String description, double amount, LocalDate date) {
+        return buildExpense("Office: " + description, amount, ExpenseCategory.UTILITIES, date);
+    }
+
+    @Override
+    public Expense createExpense(String description, double amount, ExpenseCategory category, LocalDate date) {
+        return createExpense(category, description, amount, date);
+    }
+
+    @Override
+    public String getProfileType() {
+        return "Business";
+    }
+
+    private Expense buildExpense(String description, double amount, ExpenseCategory category, LocalDate date) {
+        return new Expense(description, amount, category, date, getProfileType());
+    }
+}
